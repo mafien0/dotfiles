@@ -74,8 +74,8 @@ jobs:
       - name: Check latest release
         id: check
         run: |
-          current=$(grep -oP 'version = "\K[^"]+' homeModules/neovim/default.nix | head -1)
-          current_rev=$(grep -oP 'rev = "\K[^"]+' homeModules/neovim/default.nix | head -1)
+          current=$(grep -oP 'version = "\K[^"]+' homeModules/neovim/packaged/kotlin-nvim.nix | head -1)
+          current_rev=$(grep -oP 'rev = "\K[^"]+' homeModules/neovim/packaged/kotlin-nvim.nix | head -1)
           release=$(curl -fsSL -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" https://api.github.com/repos/AlexandrosAlexiou/kotlin.nvim/releases/latest)
           latest=$(printf '%s' "$release" | jq -r '.tag_name')
           latest_version="${latest#v}"
@@ -99,9 +99,9 @@ jobs:
       - name: Update plugin
         if: env.up_to_date != 'true'
         run: |
-          sed -i "s/version = \"${{ env.current }}\";/version = \"${{ env.latest_version }}\";/" homeModules/neovim/default.nix
-          sed -i "s/rev = \"${{ env.current_rev }}\";/rev = \"${{ env.latest }}\";/" homeModules/neovim/default.nix
-          sed -i "s#sha256 = \"sha256-[^\"]*\";#sha256 = \"${{ env.sri }}\";#" homeModules/neovim/default.nix
+          sed -i "s/version = \"${{ env.current }}\";/version = \"${{ env.latest_version }}\";/" homeModules/neovim/packaged/kotlin-nvim.nix
+          sed -i "s/rev = \"${{ env.current_rev }}\";/rev = \"${{ env.latest }}\";/" homeModules/neovim/packaged/kotlin-nvim.nix
+          sed -i "s#sha256 = \"sha256-[^\"]*\";#sha256 = \"${{ env.sri }}\";#" homeModules/neovim/packaged/kotlin-nvim.nix
 
       - name: Validate
         if: env.up_to_date != 'true'
