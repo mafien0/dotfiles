@@ -170,7 +170,7 @@
 
       # Kotlin
       {
-        plugin = import ./packaged/kotlin-nvim.nix { inherit pkgs; };
+        plugin = import ./packaged/kotlin-nvim.nix {inherit pkgs;};
         config = toLua ''
           vim.env.KOTLIN_LSP_DIR = "${kotlinLsp}"
           ${builtins.readFile ./plugins/kotlin.lua}

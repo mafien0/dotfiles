@@ -1,5 +1,5 @@
 # MADE BY CLANKER
-{ pkgs }:
+{pkgs}:
 pkgs.vimUtils.buildVimPlugin {
   pname = "kotlin-nvim";
   version = "2.6.0";
