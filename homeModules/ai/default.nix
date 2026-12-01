@@ -47,6 +47,7 @@ in {
           - Always use flakes: `nix shell nixpkgs#pkg`, `nix run nixpkgs#pkg`, `nix shell nixpkgs#{pkg1,pkg2}`; never `nix-shell`/`nix-env`.
           - When doing nix-stuff, rely on mcp first, search the web or run commands only if mcp can't do what you want
           - I'm totally fine with cloning git repos with `--depth=1` into `/tmp` as long as no code will be executed. Use it for your greps and finds
+          - Never grep of large directories(e.g. `/` and `/nix/store/`)
 
           - Never speak chinese, if you forgot what langauge to speak in, default to english.
         ''

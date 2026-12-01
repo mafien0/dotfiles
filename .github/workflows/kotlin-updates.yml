@@ -23,7 +23,9 @@ jobs:
         id: check
         run: |
           current=$(grep -oP 'version = "\K[^"]+' pkgs/kotlin-lsp/default.nix | head -1)
-          latest=$(curl -fsSL https://api.github.com/repos/Kotlin/kotlin-lsp/releases/latest | jq -r '.tag_name' | sed 's#^kotlin-lsp/v##')
+          release=$(curl -fsSL -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" https://api.github.com/repos/Kotlin/kotlin-lsp/releases/latest)
+          latest=$(printf '%s' "$release" | jq -r '.tag_name')
+          latest=${latest#kotlin-lsp/v}
           echo "current=$current" >> "$GITHUB_ENV"
           echo "latest=$latest" >> "$GITHUB_ENV"
           if [ "$current" = "$latest" ]; then
@@ -74,7 +76,8 @@ jobs:
         run: |
           current=$(grep -oP 'version = "\K[^"]+' homeModules/neovim/default.nix | head -1)
           current_rev=$(grep -oP 'rev = "\K[^"]+' homeModules/neovim/default.nix | head -1)
-          latest=$(curl -fsSL https://api.github.com/repos/AlexandrosAlexiou/kotlin.nvim/releases/latest | jq -r '.tag_name')
+          release=$(curl -fsSL -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" https://api.github.com/repos/AlexandrosAlexiou/kotlin.nvim/releases/latest)
+          latest=$(printf '%s' "$release" | jq -r '.tag_name')
           latest_version="${latest#v}"
           echo "current=$current" >> "$GITHUB_ENV"
           echo "current_rev=$current_rev" >> "$GITHUB_ENV"

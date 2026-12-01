@@ -9,7 +9,7 @@
     cloc
 
     gnupg
-    gpa
+    kdePackages.kleopatra
     pinentry-gnome3
 
     gcc
