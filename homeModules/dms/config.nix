@@ -3,6 +3,7 @@
     # General
     configVersion = 42;
     clockFormat = "24h";
+    useAutoLocation = true;
     currentThemeName = "custom";
     wallpaperBackgroundColorMode = "black";
     fontWeight = 600;
