@@ -22,7 +22,7 @@
     "ssh"
     "steam"
     "tailscale"
-    "thunar"
+    "dux-files"
   ];
 in {
   imports =

@@ -74,7 +74,7 @@ rules({
   {class = "(?i)popup"},
   {class = "(?i)waypaper"},
   {class = "(?i)^.*\\.satty$"},
-  {class = "(?i)^[Tt]hunar$"},
+  {class = "(?i)^dev\\.duxlabs\\.files$"},
   {class = "(?i)^imv$"},
   {class = "(?i)^org\\.xfce\\.mousepad$"},
   {class = "(?i)modrinth-app.*"},

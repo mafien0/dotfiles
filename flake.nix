@@ -105,14 +105,31 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # shared by: dms, dfiles
+    dank-qml-common = {
+      url = "github:duxlabs-dev/dux-qml-common/2eb518fa47397d9b06d5ab1fd49bf045e16018e0";
+      flake = false;
+    };
+
     dms = {
       url = "github:duxlabs-dev/dux-shell/stable";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        dank-qml-common.follows = "dank-qml-common";
+      };
     };
 
     dms-plugin-registry = {
       url = "github:duxlabs-dev/dux-plugin-registry";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    dfiles = {
+      url = "github:duxlabs-dev/dux-files/v2.1.2";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        dank-qml-common.follows = "dank-qml-common";
+      };
     };
 
     # Damn what a cool package i wonder who made it

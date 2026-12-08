@@ -106,6 +106,14 @@ sub-files imported from the module's `default.nix`.
 - **dms** — `programs.dank-material-shell` from `inputs.dms`, with settings
   split into `dms/config.nix` + `dms/idle.nix`; theming via
   `stylix.targets.dank-material-shell`.
+- **dux-files** — `programs.dux-files` from `inputs.dfiles`, pinned to the
+  `v2.1.2` tag. `dms` and `dfiles` both follow the root `dank-qml-common` input
+  so the shared QML library is deduped. The NixOS module disables nixpkgs'
+  `programs/dux-files.nix` (it declares the same options as the upstream
+  module), installs the package and wires the portal; the home module writes UI
+  settings and reuses DMS's `customThemeFile` with `colorSource = "custom"` so it
+  follows the stylix theme DMS uses. Hyprland starts the resident instance with
+  `dfiles run --session --hidden --keep-running` on `hyprland.start`.
 
 ## Patterns
 
@@ -175,6 +183,8 @@ sub-files imported from the module's `default.nix`.
 │   ├──  dms/
 │   │   ├──  config.nix
 │   │   ├──  idle.nix
+│   │   └──  default.nix
+│   ├──  dux-files/
 │   │   └──  default.nix
 │   ├──  eza/
 │   │   └──  default.nix
@@ -260,6 +270,8 @@ sub-files imported from the module's `default.nix`.
 │   │   └──  default.nix
 │   ├──  docker/
 │   │   └──  default.nix
+│   ├──  dux-files/
+│   │   └──  default.nix
 │   ├──  gvfs/
 │   │   └──  default.nix
 │   ├──  hyprland/
@@ -284,9 +296,7 @@ sub-files imported from the module's `default.nix`.
 │   │   └──  default.nix
 │   ├──  steam/
 │   │   └──  default.nix
-│   ├──  tailscale/
-│   │   └──  default.nix
-│   └──  thunar/
+│   └──  tailscale/
 │       └──  default.nix
 ├──  pkgs/
 │   ├──  nixcheck.nix

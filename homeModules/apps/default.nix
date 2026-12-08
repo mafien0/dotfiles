@@ -30,8 +30,8 @@
       # Terminal -> foot
       "application/x-terminal-emulator" = "foot.desktop";
 
-      # Archives -> thunar
-      "inode/directory" = "thunar.desktop";
+      # Directories -> dux-files
+      "inode/directory" = "dev.duxlabs.files.desktop";
       "application/gzip" = "org.kde.ark.desktop";
       "application/x-bzip2" = "org.kde.ark.desktop";
       "application/x-xz" = "org.kde.ark.desktop";

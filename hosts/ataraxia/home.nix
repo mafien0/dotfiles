@@ -17,6 +17,7 @@ let
     "nixtools"
     "obsidian"
     "dms"
+    "dux-files"
     "neovim"
     "prismlauncher"
     "qbittorrent"
