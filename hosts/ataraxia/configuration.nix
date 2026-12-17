@@ -34,8 +34,12 @@ in {
     ]
     ++ (map (m: ../../nixosModules/${m}) nixosModules);
 
-  networking.firewall.allowedTCPPorts = [8000];
-  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [49374];
+  networking = {
+    hostName = "ataraxia";
+    networkmanager.enable = true;
+    firewall.allowedTCPPorts = [8000];
+    firewall.interfaces.tailscale0.allowedTCPPorts = [49374];
+  };
 
   # Home-manager
   home-manager = {
@@ -51,10 +55,6 @@ in {
   system.stateVersion = "26.11";
 
   # Me specific
-  networking = {
-    hostName = "ataraxia";
-    networkmanager.enable = true;
-  };
   time.timeZone = "Asia/Almaty";
   services.xserver.xkb.layout = "us";
   i18n.defaultLocale = "en_US.UTF-8";
