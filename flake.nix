@@ -89,8 +89,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Pinning it because stylix's nixcord target does not support the new options yet
     nixcord = {
-      url = "github:4evy/nixcord";
+      url = "github:4evy/nixcord/30e741a8dd6d9ea918a99f66389b17612e134145";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         nixpkgs-ci.follows = "nixpkgs";
