@@ -91,4 +91,18 @@ in {
       };
     };
   };
+
+  systemd.user.services.opencode = {
+    Unit = {
+      Description = "OpenCode background server and web UI";
+      After = ["network-online.target"];
+    };
+    Service = {
+      ExecStartPre = "-${llmAgents.opencode2}/bin/opencode2 service stop";
+      ExecStart = "${llmAgents.opencode2}/bin/opencode2 serve --service --hostname 0.0.0.0 --port 49374";
+      Restart = "on-failure";
+      RestartSec = 2;
+    };
+    Install.WantedBy = ["default.target"];
+  };
 }

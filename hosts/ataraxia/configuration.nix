@@ -35,6 +35,7 @@ in {
     ++ (map (m: ../../nixosModules/${m}) nixosModules);
 
   networking.firewall.allowedTCPPorts = [8000];
+  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [49374];
 
   # Home-manager
   home-manager = {
@@ -77,6 +78,7 @@ in {
   # Users
   users.users.mafien0 = {
     isNormalUser = true;
+    linger = true;
     initialPassword = "passwd";
     extraGroups = [
       "input"
