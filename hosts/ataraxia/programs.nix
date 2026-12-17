@@ -1,5 +1,6 @@
+# MADE BY CLANKER
 {pkgs, ...}: {
-  environment.systemPackages = with pkgs; [
+  home.packages = with pkgs; [
     # -- Basic --
     zip
     unzip
@@ -8,9 +9,8 @@
     ncdu
     cloc
 
-    gnupg
+    # gnupg + pinentry-gnome3: see programs.gpg / services.gpg-agent below
     kdePackages.kleopatra
-    pinentry-gnome3
 
     gcc
     ffmpeg
@@ -30,9 +30,8 @@
     mangohud
     (olympus.override {celesteWrapper = "steam-run";})
     ckan
-  ];
 
-  fonts.packages = with pkgs; [
+    # -- Fonts --
     # Nerd Fonts
     nerd-fonts.fira-code
     nerd-fonts.hack
@@ -58,28 +57,41 @@
     source-serif-pro
   ];
 
-  fonts.fontconfig.defaultFonts = {
-    monospace = [
-      "JetBrainsMono Nerd Font"
-      "FiraCode Nerd Font"
-      "Hack Nerd Font"
-      "Source Code Pro"
-      "DejaVu Sans Mono"
-      "Noto Sans Mono"
-    ];
-    sansSerif = [
-      "Noto Sans"
-      "Ubuntu"
-      "DejaVu Sans"
-      "Source Sans Pro"
-    ];
-    serif = [
-      "Noto Serif"
-      "Source Serif Pro"
-      "DejaVu Serif"
-    ];
-    emoji = [
-      "Noto Color Emoji"
-    ];
+  fonts.fontconfig = {
+    enable = true;
+    defaultFonts = {
+      monospace = [
+        "JetBrainsMono Nerd Font"
+        "FiraCode Nerd Font"
+        "Hack Nerd Font"
+        "Source Code Pro"
+        "DejaVu Sans Mono"
+        "Noto Sans Mono"
+      ];
+      sansSerif = [
+        "Noto Sans"
+        "Ubuntu"
+        "DejaVu Sans"
+        "Source Sans Pro"
+      ];
+      serif = [
+        "Noto Serif"
+        "Source Serif Pro"
+        "DejaVu Serif"
+      ];
+      emoji = [
+        "Noto Color Emoji"
+      ];
+    };
+  };
+
+  programs.gpg = {
+    enable = true;
+    package = pkgs.gnupg;
+  };
+
+  services.gpg-agent = {
+    enable = true;
+    pinentry.package = pkgs.pinentry-gnome3;
   };
 }

@@ -143,7 +143,8 @@ sub-files imported from the module's `default.nix`.
   (see `nixosModules/nix`), consumed across hosts.
 - **Host wiring** — host file lists module names, then
   `map (m: ../../<kind>Modules/${m})`; `configuration.nix` imports
-  `hardware.nix` / `programs.nix` / `disko.nix`.
+  `hardware.nix` / `disko.nix`, and `home.nix` imports `./programs.nix`
+  (home-manager packages/fonts for ataraxia).
 - **Flake inputs** — pin with `follows` to dedupe nixpkgs; shared inputs
   carry a `# shared by:` comment. `flint --fail-if-multiple-versions` enforces
   no duplicate versions.

@@ -28,7 +28,7 @@ let
     "zsh"
   ];
 in {
-  imports = map (m: ../../homeModules/${m}) modules;
+  imports = [./programs.nix] ++ map (m: ../../homeModules/${m}) modules;
 
   home = {
     username = "mafien0";

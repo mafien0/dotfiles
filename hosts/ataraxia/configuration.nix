@@ -28,7 +28,6 @@ in {
   imports =
     [
       ./hardware.nix
-      ./programs.nix
       ./disko.nix
       inputs.home-manager.nixosModules.home-manager
     ]
