@@ -1,4 +1,8 @@
-{inputs, ...}: {
+{
+  inputs,
+  pkgs,
+  ...
+}: {
   imports = [
     inputs.nixcord.homeModules.nixcord
   ];
@@ -9,7 +13,18 @@
     enable = true;
     user = "mafien0";
     discord.enable = false;
-    equibop.enable = true;
+    equibop = {
+      enable = true;
+      # <https://vesktop.dev/wiki/linux/troubleshooting/#some-videos-dont-play-or-only-play-audio>
+      package = pkgs.equibop.overrideAttrs (old: {
+        postFixup =
+          (old.postFixup or "")
+          + ''
+            wrapProgram $out/bin/equibop \
+              --add-flags "--enable-features=VaapiIgnoreDriverChecks,Vulkan,DefaultANGLEVulkan,VulkanFromANGLE,VaapiOnNvidiaGPUs,AcceleratedVideoDecodeLinuxGL,AcceleratedVideoDecodeLinuxZeroCopyGL"
+          '';
+      });
+    };
 
     quickCss = ''
       @import url("https://codeberg.org/ridge/Discord-Adblock/raw/branch/main/discord-adblock.css");

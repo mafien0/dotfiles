@@ -9,7 +9,7 @@
     graphics = {
       enable = true;
       enable32Bit = true;
-      extraPackages = with pkgs; [egl-wayland];
+      extraPackages = with pkgs; [egl-wayland nvidia-vaapi-driver];
     };
     nvidia = {
       open = false;
@@ -27,6 +27,7 @@
       };
     };
   };
+  environment.sessionVariables.LIBVA_DRIVER_NAME = "nvidia";
   services.xserver.videoDrivers = ["nvidia"];
   boot.initrd.kernelModules = ["nvidia" "nvidia_modeset" "nvidia_drm"];
   boot.extraModulePackages = [config.hardware.nvidia.package.mod];
