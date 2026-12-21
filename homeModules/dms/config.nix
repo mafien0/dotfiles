@@ -204,6 +204,10 @@
             workspaceOccupiedCustomColor = "#625B71";
           }
           {
+            id = "timer";
+            enabled = true;
+          }
+          {
             id = "systemTray";
             enabled = true;
             trayUseInlineExpansion = false;

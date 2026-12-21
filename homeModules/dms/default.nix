@@ -37,6 +37,7 @@
     plugins = {
       calculator.enable = true;
       emojiLauncher.enable = true;
+      timer.enable = true;
     };
 
     session = {
