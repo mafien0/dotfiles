@@ -2,11 +2,11 @@
 {pkgs}:
 pkgs.stdenv.mkDerivation rec {
   pname = "kotlin-lsp";
-  version = "271.3588.0";
+  version = "271.4960.0";
 
   src = pkgs.fetchurl {
     url = "https://download.jetbrains.com/language-server/kotlin-server/${version}/kotlin-server-${version}.tar.gz";
-    sha256 = "sha256-AjLPlZ/1nhOMfOLoZlAYykYiytEIjWOqcn5bT2znNxc=";
+    sha256 = "sha256-l/exUPLl+pnvaDn5qmwdKmapq8zgSxptW6E3n57l668=";
   };
 
   sourceRoot = "kotlin-server-${version}";
