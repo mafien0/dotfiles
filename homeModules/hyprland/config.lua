@@ -25,7 +25,15 @@ hl.on("hyprland.start", function()
   hl.exec_cmd(nix.dms .. " run")
   hl.exec_cmd(nix.fileManager .. " run --session --hidden --keep-running")
 
-  hl.exec_cmd(nix.wlClipPersist .. " --clipboard regular")
+  -- SDL3 apps (e.g. Minecraft 26.3+) tag clipboard offers with application/x-sdl3-source-id.
+  -- wl-clip-persist re-offers that tag and SDL mistakes the persisted copy for its own recursive
+  -- offer, dropping it (paste inside the same app returns empty). Skip SDL-tagged offers;
+  -- cliphist still records them in history, and recalling from there re-owns the clipboard.
+  hl.exec_cmd(
+    nix.wlClipPersist
+      .. " --clipboard regular"
+      .. " --all-mime-type-regex '(?i)^(?!application/x-sdl3-source-id$).+'"
+  )
   hl.exec_cmd(nix.wlPaste .. " --type text --watch " .. nix.cliphist .. " store")
   hl.exec_cmd(nix.wlPaste .. " --type image --watch " .. nix.cliphist .. " store")
 end)

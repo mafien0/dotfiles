@@ -142,6 +142,11 @@
         config = toLuaFile ./plugins/tiny-inline-diagnostic.lua;
       }
 
+      # Rainbow delimiters
+      {
+        plugin = rainbow-delimiters-nvim;
+      }
+
       # # Tabby
       # {
       #   plugin = tabby-nvim;

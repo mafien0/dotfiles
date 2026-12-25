@@ -38,6 +38,8 @@ map("n", "<Esc>", "<cmd>noh<CR>")
 map("v", "<leader>y", '"+y', { desc = "Yank to system clipboard" })
 map("n", "<leader>yy", '"+yy', { desc = "Yank line to system clipboard" })
 map({ "n", "v" }, "<leader>p", '"+p', { desc = "Paste from system clipboard" })
+vim.keymap.set("v", "<Tab>", ">gv", { desc = "Indent selection" })
+vim.keymap.set("v", "<S-Tab>", "<gv", { desc = "Deindent selection" })
 
 map("n", "<leader>c", "q:", { desc = "Open commands buffer" })
 
