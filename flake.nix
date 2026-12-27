@@ -142,15 +142,6 @@
       };
     };
 
-    nix-alien = {
-      url = "github:thiagokokada/nix-alien";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        flake-compat.follows = "flake-compat";
-        nix-index-database.follows = "nix-index-database";
-      };
-    };
-
     # Pinning it, because i dont want to update it that often
     llm-agents = {
       url = "github:numtide/llm-agents.nix/499fb79f92064e92cdb968d12ffeb92d36243b50";
@@ -162,7 +153,7 @@
       };
     };
 
-    # shared by: helium, nix-alien
+    # shared by: helium
     flake-compat = {
       url = "github:edolstra/flake-compat";
       flake = false;

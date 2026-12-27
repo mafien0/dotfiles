@@ -1,20 +1,25 @@
 # MADE BY CLANKER
 {
   pkgs,
-  lib,
   inputs,
   system,
   config,
   ...
 }: let
   llmAgents = inputs.llm-agents.packages.${system};
+  # pythonPackages = pkgs.python3Packages.overrideScope (_final: prev: {
+  #   fastmcp = prev.fastmcp.overridePythonAttrs (old: {
+  #     disabledTests = old.disabledTests ++ ["test_storage_data_structure"];
+  #   });
+  # });
+  # mcpNixos = pkgs.mcp-nixos.override {python3Packages = pythonPackages;};
 in {
   home = {
     sessionPath = ["${config.home.homeDirectory}/.local/bin"];
 
     packages = [
       llmAgents.opencode2
-      pkgs.mcp-nixos
+      # mcpNixos
 
       pkgs.ripgrep
       pkgs.fd
@@ -69,12 +74,12 @@ in {
                 OPENCODE_BROWSER_RUNTIME = "auto-update";
               };
             };
-            nixos = {
-              type = "local";
-              command = [
-                (lib.getExe pkgs.mcp-nixos)
-              ];
-            };
+            # nixos = {
+            #   type = "local";
+            #   command = [
+            #     (pkgs.lib.getExe mcpNixos)
+            #   ];
+            # };
           };
         };
       };
