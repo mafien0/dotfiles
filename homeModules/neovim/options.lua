@@ -29,7 +29,6 @@ o.incsearch = true
 o.errorbells = false
 o.swapfile = true
 o.autochdir = false
-o.exrc = true
 
 -- Keymaps
 local map = vim.keymap.set
