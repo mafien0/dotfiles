@@ -50,12 +50,22 @@ map("n", "<C-j>", "<C-w>j")
 map("n", "<C-k>", "<C-w>k")
 map("n", "<C-l>", "<C-w>l")
 
-map("n", "<leader>r", ":tabnew<CR>")
-map("n", "<leader>w", ":tabclose<CR>")
 
 map("n", "<leader>Q", ":wq<CR>")
 map("n", "<leader>q", ":q!<CR>")
 
+-- Multicursor
+local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+
+map("n", "Q", "Q", { desc = "Add multicursor" })
+
+map("n", "<C-q>", function()
+    vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end, { desc = "Clear multicursors" })
+
+-- Tabs
+map("n", "<leader>r", ":tabnew<CR>")
+map("n", "<leader>w", ":tabclose<CR>")
 for i = 1, 9 do
     map("n", "<C-" .. i .. ">", function()
         vim.cmd.tabnext(i)
