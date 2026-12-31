@@ -53,6 +53,20 @@ in {
 
   # Nix(OS)
   system.stateVersion = "26.11";
+  # Remove once nixpkgs fixes fastmcp 3.4.7 snapshot failure with mcp_1 1.30.0
+  nixpkgs.overlays = [
+    (_final: prev: {
+      pythonPackagesExtensions =
+        prev.pythonPackagesExtensions
+        ++ [
+          (_pyFinal: pyPrev: {
+            fastmcp = pyPrev.fastmcp.overridePythonAttrs {
+              doCheck = false;
+            };
+          })
+        ];
+    })
+  ];
 
   # Me specific
   time.timeZone = "Asia/Almaty";

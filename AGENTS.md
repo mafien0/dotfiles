@@ -111,8 +111,8 @@ sub-files imported from the module's `default.nix`.
   split into `dms/config.nix` + `dms/idle.nix`; theming via
   `stylix.targets.dank-material-shell`.
 - **dux-files** — `programs.dux-files` from `inputs.dfiles`, pinned to the
-  `v2.1.2` tag. `dms` and `dfiles` both follow the root `dank-qml-common` input
-  so the shared QML library is deduped. The NixOS module disables nixpkgs'
+  `v2.2.2` tag. `dfiles` follows `dms/dank-qml-common` and
+  `dms/dux-qt-runtime` so the shared QML library and runtime are deduped. The NixOS module disables nixpkgs'
   `programs/dux-files.nix` (it declares the same options as the upstream
   module), installs the package and wires the portal; the home module writes UI
   settings and reuses DMS's `customThemeFile` with `colorSource = "custom"` so it

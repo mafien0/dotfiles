@@ -21,6 +21,7 @@ hl.bind(mod .. " + ALT + L", hl.dsp.exec_cmd(nix.ipc .. " lock lock"))
 -- Screenshots (DMS picker)
 hl.bind(mod .. " + S", hl.dsp.exec_cmd(nix.dms .. " screenshot region"))
 hl.bind(mod .. " + SHIFT + S", hl.dsp.exec_cmd(nix.dms .. " screenshot full"))
+hl.bind(mod .. " + ALT + S", hl.dsp.exec_cmd(nix.dms .. " screenshot draw"))
 
 -- DMS
 hl.bind(mod .. " + A", hl.dsp.exec_cmd(nix.ipc .. " launcher toggle"))
