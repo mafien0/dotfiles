@@ -12,7 +12,6 @@
   programs.nixcord = {
     enable = true;
     user = "mafien0";
-    discord.enable = false;
     equibop = {
       enable = true;
       # <https://vesktop.dev/wiki/linux/troubleshooting/#some-videos-dont-play-or-only-play-audio>
