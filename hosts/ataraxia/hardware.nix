@@ -57,6 +57,12 @@
     }
   ];
 
+  services.udev.extraRules = ''
+    ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="249a", ATTR{idProduct}=="5c2f", ATTR{power/wakeup}="disabled"
+    ACTION=="add", SUBSYSTEM=="pci", KERNEL=="0000:02:00.0", ATTR{power/wakeup}="disabled"
+    ACTION=="add", SUBSYSTEM=="pci", KERNEL=="0000:00:01.3", ATTR{power/wakeup}="disabled"
+  '';
+
   systemd.tmpfiles.rules = [
     "L+ /home/mafien0/drive - - - - /mnt/drive"
   ];
