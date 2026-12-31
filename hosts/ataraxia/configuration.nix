@@ -20,7 +20,6 @@
     "obs-studio"
     "pipewire"
     "ssh"
-    "ssh-login-notify"
     "steam"
     "tailscale"
     "dux-files"
