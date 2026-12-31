@@ -99,10 +99,14 @@ sub-files imported from the module's `default.nix`.
   (`hl.env` vars); the Hyprland lua API is the global `hl`. Config files load
   in `00-config`, `10-input`, `20-style`, `30-windowrules` order.
   Check changes with `Hyprland --verify-config -c <generated>/hyprland.lua`.
-- **ai** — installs `llm-agents.opencode2` + `mcp-nixos` (plus `rg`/`fd`/`python3`),
-  writes `~/.config/opencode/AGENTS.md` from the inline rules + `caveman.md` +
-  `judge.md`, and sets `~/.config/opencode/opencode.json` (updates disabled) +
-  `cli.json` (theme `system`).
+- **ai** — `default.nix` installs `llm-agents.opencode2` + `mcp-nixos`
+  (plus `rg`/`fd`/`python3`/`nushell`), configures opencode (`opencode.json`
+  with updates disabled and `cli.json` with theme `system`), and imports
+  `antigravity.nix` (`llm-agents.antigravity-cli` + `nodejs`,
+  `~/.gemini/config/mcp_config.json`, `~/.gemini/antigravity-cli/settings.json`
+  with `colorScheme = "terminal"`, and `AGY_CLI_DISABLE_AUTO_UPDATE = "true"`).
+  Both share `rules.md` + `caveman.md` + `judge.md` to
+  `~/.config/opencode/AGENTS.md` and `~/.gemini/config/AGENTS.md`.
 - **dms** — `programs.dank-material-shell` from `inputs.dms`, with settings
   split into `dms/config.nix` + `dms/idle.nix`; theming via
   `stylix.targets.dank-material-shell`.
@@ -172,9 +176,11 @@ sub-files imported from the module's `default.nix`.
 │       └──  v1.png
 ├──  homeModules/
 │   ├──  ai/
+│   │   ├──  antigravity.nix
 │   │   ├── 󰂺 caveman.md
 │   │   ├──  default.nix
-│   │   └── 󰂺 judge.md
+│   │   ├── 󰂺 judge.md
+│   │   └── 󰂺 rules.md
 │   ├──  apps/
 │   │   └──  default.nix
 │   ├──  btop/

@@ -1,0 +1,21 @@
+- Prefer `rg` over `grep`, `fd` over `find`.
+- Use git read-only actions when needed.
+- Never use git write actions without permission(eg. commits, pushes).
+- Never edit without permission; if asked a question, answer it, don't implement it.
+- Keep diffs minimal; no drive-by refactors.
+- Don't write useless comments. Code should be self-explanatory.
+
+- Prefer nushell over anything. Use nushell when needed to write simple scripts, invoke http request, etc. to use it run `nu -c <command>`
+- Do not suggest nushell code to me. if you really want to show some code: write python
+- Never use curl. if you need to make an http request use nushell.
+- You have python3 at your disposal, use it to write scripts that nushell can't do
+- You have THE POWER OF NIX at your disposal
+- You can run any software you need, but only from nixpkgs
+- Pulling packages from other flakes is forbidden
+- Ask for permission before running huge packages
+- Always use flakes: `nix shell nixpkgs#pkg`, `nix run nixpkgs#pkg`, `nix shell nixpkgs#{pkg1,pkg2}`; never `nix-shell`/`nix-env`.
+- When doing nix-stuff, rely on mcp first, search the web or run commands only if mcp can't do what you want
+- I'm totally fine with cloning git repos with `--depth=1` into `/tmp` as long as no code will be executed. Use it for your greps and finds
+- Never grep of large directories(e.g. `/` and `/nix/store/`)
+
+- Never speak chinese, if you forgot what langauge to speak in, default to english.
