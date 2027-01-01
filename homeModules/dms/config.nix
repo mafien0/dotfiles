@@ -17,6 +17,162 @@
     barElevationEnabled = false;
     launcherStyle = "spotlight";
 
+    # Control Center
+    controlCenterWidgets = [
+      {
+        id = "user";
+        enabled = true;
+        w = 4;
+        h = 1;
+        col = 0;
+        row = 0;
+      }
+      {
+        id = "settings";
+        enabled = true;
+        w = 1;
+        h = 1;
+        small = true;
+        col = 4;
+        row = 0;
+      }
+      {
+        id = "lock";
+        enabled = true;
+        w = 1;
+        h = 1;
+        small = true;
+        col = 5;
+        row = 0;
+      }
+      {
+        id = "power";
+        enabled = true;
+        w = 1;
+        h = 1;
+        small = true;
+        col = 6;
+        row = 0;
+      }
+      {
+        id = "brightnessSlider";
+        enabled = true;
+        w = 3.5;
+        h = 1;
+        small = true;
+        col = 0;
+        row = 1;
+      }
+      {
+        id = "volumeSlider";
+        enabled = true;
+        w = 3.5;
+        h = 1;
+        small = true;
+        col = 3.5;
+        row = 1;
+      }
+      {
+        id = "bluetooth";
+        enabled = true;
+        w = 3.5;
+        h = 1;
+        col = 3.5;
+        row = 2;
+      }
+      {
+        id = "audioOutput";
+        enabled = true;
+        w = 3.5;
+        h = 1;
+        col = 0;
+        row = 2;
+      }
+      {
+        id = "audioInput";
+        enabled = true;
+        w = 3.5;
+        h = 1;
+        col = 3.5;
+        row = 3;
+      }
+      {
+        id = "diskUsage";
+        enabled = true;
+        w = 3.5;
+        h = 1;
+        col = 0;
+        row = 4;
+      }
+      {
+        id = "doNotDisturb";
+        enabled = true;
+        w = 3.5;
+        h = 1;
+        col = 3.5;
+        row = 4;
+      }
+      {
+        id = "idleInhibitor";
+        enabled = true;
+        w = 3.5;
+        h = 1;
+        col = 0;
+        row = 5;
+      }
+      {
+        id = "nightMode";
+        enabled = true;
+        w = 3.5;
+        h = 1;
+        col = 3.5;
+        row = 5;
+      }
+      {
+        id = "darkMode";
+        enabled = true;
+        w = 3.5;
+        h = 1;
+        col = 0;
+        row = 6;
+      }
+      {
+        id = "runningApps";
+        enabled = true;
+        w = 5;
+        h = 1;
+        small = true;
+        col = 0;
+        row = 7;
+      }
+      {
+        id = "colorPicker";
+        enabled = true;
+        w = 1;
+        h = 1;
+        small = true;
+        col = 3.5;
+        row = 6;
+      }
+      {
+        id = "edit";
+        enabled = true;
+        w = 1;
+        h = 1;
+        small = true;
+        col = 5;
+        row = 6;
+      }
+      {
+        id = "builtin_tailscale";
+        enabled = true;
+        w = 3.5;
+        h = 1;
+        col = 0;
+        row = 3;
+      }
+    ];
+
     # Lock screen
     lockScreenShowPowerActions = true;
     lockScreenWidgetInstances = [
