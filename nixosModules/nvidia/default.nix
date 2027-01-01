@@ -16,7 +16,7 @@
       modesetting.enable = true;
       powerManagement.enable = true;
       nvidiaSettings = true;
-      package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
+      package = config.boot.kernelPackages.nvidiaPackages.legacy_535;
     };
   };
   environment.sessionVariables.LIBVA_DRIVER_NAME = "nvidia";
